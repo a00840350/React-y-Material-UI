@@ -1,11 +1,13 @@
-import { Typography, Container } from '@mui/material'
+import React from "react"
 
-export default function Home() {
+const Profile = ({ user }) => {
   return (
-    <Container>
-      <Typography variant="h3" mt={4}>
-        Bienvenido a la vista secundaria de tu aplicación React con Material-UI.
-      </Typography>
-    </Container>
+    <div>
+      <h1>Profile</h1>
+      <p>Name: {user.name}</p>
+      <p>Email: {user.email}</p>
+    </div>
   )
 }
+
+export default Profile

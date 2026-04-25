@@ -7,39 +7,36 @@ export default function Login({ setIsAuthenticated }) {
   const [password, setPassword] = useState('')
   const navigate = useNavigate()
 
-  const handleLogin = () => {
-    if (username && password) {
-      setIsAuthenticated(true)
-      navigate('/')
+   const onSubmit = async (e) => {
+    e.preventDefault();
+    if (!username || !password) {
+      alert("Please enter username and password");
+      return;
+    }
+    const res = await login({ username, password });
+    if (res.login === true) {
+      setUsername("");
+      setPassword("");
+      navigate("/profile");
     } else {
-      alert('Completa los campos')
+      alert("Login failed");
     }
   }
 
   return (
-    <Container maxWidth="sm">
-      <Box mt={8} display="flex" flexDirection="column" gap={2}>
-        <Typography variant="h4">Login</Typography>
-
-        <TextField
-          label="Usuario"
-          variant="outlined"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)}
-        />
-
-        <TextField
-          label="Contraseña"
-          type="password"
-          variant="outlined"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-
-        <Button variant="contained" onClick={handleLogin}>
-          Iniciar sesión
-        </Button>
-      </Box>
-    </Container>
-  )
+    <form onSubmit={onSubmit}>
+      <TextField
+        label="Username"
+        value={username}
+        onChange={(e) => setUsername(e.target.value)}
+      />
+      <TextField
+        label="Password"
+        type="password"
+        value={password}
+        onChange={(e) => setPassword(e.target.value)}
+      />
+      <Button type="submit">Login</Button>
+    </form>
+  );
 }
